@@ -146,7 +146,7 @@ def inscription(request):
                     profile.ville = ville
                     profile.adresse = adresse
                     profile.save()
-                    if request.FILES['file']:
+                    if 'file' in request.FILES and request.FILES['file']:
 
                         image = request.FILES['file']
                         profile.photo = image

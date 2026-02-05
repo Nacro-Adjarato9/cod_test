@@ -1,20 +1,15 @@
 from django.shortcuts import render, reverse, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.models import User
-from customer.models import Customer, Commande, ProduitPanier
-from shop.models import  Favorite, Produit
+from customer.models import Commande, ProduitPanier
+from shop.models import Favorite
 from django.core.paginator import Paginator
 from django.db.models import Q
 from cities_light.models import City
 from django.template.loader import render_to_string
 from django.http import HttpResponse
-from .utils import render_to_pdf
 from .utils import qrcode_base64
 from website.models import SiteInfo
-import qrcode
 from playwright.sync_api import sync_playwright
-import base64
-from io import BytesIO
 
 
 # Create your views here.
@@ -25,8 +20,8 @@ def profil(request):
     user = request.user
 
     try:
-        customer = user.customer  
-    except:
+        customer = user.customer
+    except Exception:
         return redirect('index')
 
     # Récupérer les 5 dernières commandes de l'utilisateur (classées par date décroissante)
@@ -35,7 +30,7 @@ def profil(request):
     datas = {
         'user': user,
         'customer': customer,
-        'dernieres_commandes': dernieres_commandes 
+        'dernieres_commandes': dernieres_commandes
     }
 
     return render(request, 'profil.html', datas)
@@ -46,8 +41,8 @@ def commande(request):
     user = request.user
 
     try:
-        customer = user.customer  
-    except:
+        customer = user.customer
+    except Exception:
         return redirect('index')
 
     # Récupération de toutes les commandes de l'utilisateur
@@ -92,8 +87,8 @@ def commande_detail(request, commande_id):
     user = request.user
 
     try:
-        customer = user.customer 
-    except:
+        customer = user.customer
+    except Exception:
         return redirect('index')
 
     # Récupération de la commande sélectionnée
@@ -112,13 +107,12 @@ def commande_detail(request, commande_id):
     return render(request, 'commande-detail.html', datas)
 
 
-
 @login_required
 def suivie_commande(request):
     user = request.user
     try:
-        customer = user.customer 
-    except:
+        customer = user.customer
+    except Exception:
         return redirect('index')
     datas = {
         'user': user,
@@ -131,15 +125,15 @@ def suivie_commande(request):
 def souhait(request):
     user = request.user
     try:
-        customer = user.customer  
-    except:
+        customer = user.customer
+    except Exception:
         return redirect('index')
     favoris = Favorite.objects.filter(user=user).select_related('produit')
 
     datas = {
         'user': user,
         'customer': customer,
-        'favoris': favoris,  
+        'favoris': favoris,
     }
     return render(request, 'liste-souhait.html', datas)
 
@@ -148,8 +142,8 @@ def souhait(request):
 def avis(request):
     user = request.user
     try:
-        customer = user.customer  
-    except:
+        customer = user.customer
+    except Exception:
         return redirect('index')
     datas = {
         'user': user,
@@ -161,7 +155,7 @@ def avis(request):
 @login_required
 def evaluation(request):
     user = request.user
-    customer = user.customer  
+    customer = user.customer
 
     datas = {
         'user': user,
@@ -173,8 +167,8 @@ def evaluation(request):
 @login_required
 def parametre(request):
     user = request.user
-    customer = user.customer 
-    
+    customer = user.customer
+
     if request.method == 'POST':
         first_name = request.POST.get('first_name')
         last_name = request.POST.get('last_name')
@@ -186,12 +180,11 @@ def parametre(request):
             ville = City.objects.get(id=int(ville))
         else:
             ville = None
-   
+
         user.first_name = first_name
         user.last_name = last_name
         user.save()
 
-        
         customer.contact_1 = contact
         customer.ville = ville
         customer.adresse = adresse

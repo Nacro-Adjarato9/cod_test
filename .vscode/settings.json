@@ -1,0 +1,8 @@
+{
+  "python.defaultInterpreterPath": "C:/Users/NACRO ADJARATOU/Desktop/cod_test/cod_test/venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "C:/Users/NACRO ADJARATOU/Desktop/cod_test/cod_test"
+  ],
+  "python.linting.enabled": true,
+  "python.linting.pylintEnabled": false
+}

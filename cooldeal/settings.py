@@ -55,19 +55,19 @@ except ImportError:
 INSTALLED_APPS = [
     # "admin_interface",
     # "colorfield",
-    'django_daisy',
+    # 'django_daisy',
     'django.contrib.admin',
     'django.contrib.humanize',
 
-    "sslserver",
-    "django_admin_generator",
+    # "sslserver",
+    # "django_admin_generator",
     # 'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "graphene_django",
+    # "graphene_django",
 
     'rest_framework',
     'cities_light',
@@ -79,7 +79,7 @@ INSTALLED_APPS = [
     'site_config.apps.SiteConfigConfig',
     'website.apps.WebsiteConfig',
     'client.apps.ClientConfig',
-    'django_cron',
+    # 'django_cron',
 ]
 
 MIDDLEWARE = [

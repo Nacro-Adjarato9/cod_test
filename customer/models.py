@@ -97,7 +97,7 @@ class Panier(models.Model):
     def total_with_coupon(self):
         reduction = 0
         if self.coupon:
-            reduction = self.coupon.reduction * self.total
+            reduction = (self.coupon.reduction / 100) * self.total
         return int(self.total - reduction)
 
     @property

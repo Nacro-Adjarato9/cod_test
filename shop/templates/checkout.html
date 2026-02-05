@@ -178,17 +178,17 @@
         new Vue({
             el: '#checkout',
             data: {
-                total: {{ cart.total }},
-                total_with_coupon: {{ cart.total_with_coupon }},
+                total: "{{ cart.total|default:0|stringformat:'d' }}",
+                total_with_coupon: "{{ cart.total_with_coupon|default:0|stringformat:'d' }}",
                 coupon: '',
-                first_name: '{{ user.first_name }}',
-                last_name: '{{ user.last_name }}',
-                street_name: '{{ user.customer.adresse }}',
-                city_name: '{{ user.customer.ville }}',
-                country_name: '{{ user.customer.pays }}',
-                email_address: '{{ user.email }}',
-                panier: '{{ cart.id }}',
-                phone_number:'{{ user.customer.contact_1 }}',
+                first_name: "{{ user.first_name|escapejs }}",
+                last_name: "{{ user.last_name|escapejs }}",
+                street_name: "{{ user.customer.adresse|escapejs }}",
+                city_name: "{{ user.customer.ville|escapejs }}",
+                country_name: "{{ user.customer.pays|escapejs }}",
+                email_address: "{{ user.email|escapejs }}",
+                panier: "{{ cart.id }}",
+                phone_number:"{{ user.customer.contact_1|escapejs }}",
                 isregister: false,
                 loader: false,
                 isSuccess: false,
@@ -205,7 +205,7 @@
                     return_url = this.base_url + "{% url 'paiement_success' %}"
                     axios.defaults.xsrfCookieName = 'csrftoken'
                     axios.defaults.xsrfHeaderName = 'X-CSRFToken'
-                    axios.post('{% url 'paiement_detail' %}', {
+                    axios.post("{% url 'paiement_detail' %}", {
                         transaction_id: '' + transaction_id,
                         notify_url: '' + notify_url,
                         return_url: '' + return_url,
@@ -217,7 +217,7 @@
                             this.error = false
                             this.message = response.data.message
                             this.success = response.data.success
-                            window.location.replace('{% url 'paiement_success' %}')
+                            window.location.replace("{% url 'paiement_success' %}")
                         } else {
                             this.error = true
                             this.message = response.data.message

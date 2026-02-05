@@ -1,11 +1,8 @@
 from django.core.validators import validate_email
-from django.shortcuts import render, redirect
 from django.shortcuts import render
 from . import models
-from django.contrib.auth import authenticate, login as login_request, logout
 import json
 from django.http import JsonResponse
-from django.contrib.auth.models import User
 
 
 # Create your views here.
@@ -26,11 +23,11 @@ def post_contact(request):
     try:
         validate_email(email)
         is_email = True
-    except:
+    except Exception:
         is_email = False
 
     isSuccess = False
-    if is_email  and nom is not None and sujet is not None and messages is not None and nom:
+    if is_email and nom is not None and sujet is not None and messages is not None and nom:
         contact = models.Contact()
         contact.nom = nom
         contact.email = email
@@ -43,10 +40,11 @@ def post_contact(request):
         isSuccess = False
         message = "Merci de renseigner correctement les champs"
     data = {
-        'message':message,
-        'success':isSuccess
+        'message': message,
+        'success': isSuccess
     }
     return JsonResponse(data, safe=False)
+
 
 def post_newsletter(request):
     postdata = json.loads(request.body.decode('utf-8'))
@@ -57,12 +55,12 @@ def post_newsletter(request):
     try:
         validate_email(email)
         is_email = True
-    except:
+    except Exception:
         is_email = False
     isSuccess = False
     if is_email:
         newsletter = models.NewsLetter()
-        
+
         newsletter.email = email
         isSuccess = True
         message = "Félicitations vous êtes abonnés à notre newsletter"
@@ -70,7 +68,7 @@ def post_newsletter(request):
         isSuccess = False
         message = "Merci de renseigner une adresse email correcte"
     data = {
-        'message':message,
-        'success':isSuccess
+        'message': message,
+        'success': isSuccess
     }
     return JsonResponse(data, safe=False)

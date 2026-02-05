@@ -72,16 +72,22 @@ class Etablissement(models.Model):
     slug = models.SlugField(unique=True, editable=False, null=True, blank=True)
 
     def save(self, *args, **kwargs):
-
-        user = self.user
-        if user:
-            user.last_name = self.nom_du_responsable
-            user.first_name = self.prenoms_duresponsable
-            user.email = self.email
-            user.save(update_fields=['first_name', 'last_name', 'email']) 
-        
-        if not self.slug:
-            self.slug = '-'.join((slugify(self.nom), slugify(datetime.datetime.now().microsecond)))
+        if self.user:
+            # Séparer le nom complet en first_name et last_name
+            if self.nom and ' ' in self.nom:
+                parts = self.nom.split(' ', 1)
+                self.user.first_name = parts[0]
+                self.user.last_name = parts[1]
+            else:
+                self.user.first_name = self.nom or ''
+                # ✅ CORRECTION : Ne jamais mettre NULL, garder la valeur existante ou mettre une valeur par défaut
+                if not self.user.last_name:  # Si last_name est vide
+                    self.user.last_name = 'N/A'  # Mettre une valeur par défaut
+            
+            if self.email:
+                self.user.email = self.email
+            
+            self.user.save(update_fields=['first_name', 'last_name', 'email'])
         
         super().save(*args, **kwargs)
 
